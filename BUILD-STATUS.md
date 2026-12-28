@@ -26,3 +26,17 @@
 npm install --no-audit --no-fund
 npm run build
 ```
+
+
+## Подтверждение CI/CD (28 декабря 2026)
+
+После отправки UI-исправлений в commit `dbb1abc668c4a508551d47649dd0bf3fa959cbbd` GitHub Actions успешно выполнил оба задания:
+
+- `npm install --no-audit --no-fund` — **success**.
+- `npm run build` — **success**.
+- `actions/upload-pages-artifact@v3` — **success**.
+- Задание `deploy` — **success**.
+
+Локальная среда ChatGPT всё ещё не имеет сетевого доступа к npm registry, поэтому её локальную сборку повторить не удалось. Успешная production-сборка и публикация подтверждены runner-ом GitHub Actions на том же commit.
+
+Проверка workflow: https://github.com/anireil-sao/anireil-sao.github.io/actions/runs/52316621108
