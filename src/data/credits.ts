@@ -13,6 +13,13 @@ export interface MapCredit {
   url: string
 }
 
+export interface ApprovedModCredit {
+  id: string
+  name: string
+  description: string
+  category: string
+}
+
 export interface ResourceCredit {
   id: string
   name: string
@@ -57,59 +64,67 @@ export const aincradMap: MapCredit = {
   url: 'https://www.curseforge.com/minecraft/worlds/sao-map-floor-1',
 }
 
+/**
+ * Резервный список показывается, пока manifest.json загружается,
+ * недоступен или ещё не содержит optional_mods.
+ * При появлении optional_mods данные автоматически заменяются манифестом.
+ */
+export const fallbackApprovedMods: ApprovedModCredit[] = [
+  {
+    id: 'sodium',
+    name: 'Sodium',
+    description: 'Более эффективный рендеринг Minecraft и повышение плавности игры.',
+    category: 'Оптимизация графики',
+  },
+  {
+    id: 'iris',
+    name: 'Iris Shaders',
+    description: 'Поддержка шейдеров в Fabric-сборках.',
+    category: 'Шейдеры',
+  },
+  {
+    id: 'lithium',
+    name: 'Lithium',
+    description: 'Оптимизация игровых вычислений и логики тиков.',
+    category: 'Оптимизация логики',
+  },
+  {
+    id: 'ferrite-core',
+    name: 'FerriteCore',
+    description: 'Помогает сократить использование оперативной памяти.',
+    category: 'Оптимизация памяти',
+  },
+  {
+    id: 'immediatelyfast',
+    name: 'ImmediatelyFast',
+    description: 'Ускоряет обработку интерфейса и отдельных элементов рендера.',
+    category: 'Интерфейс и рендер',
+  },
+  {
+    id: 'entityculling',
+    name: 'Entity Culling',
+    description: 'Пропускает отрисовку объектов, которые не видны игроку.',
+    category: 'Оптимизация рендера',
+  },
+  {
+    id: 'modmenu',
+    name: 'Mod Menu',
+    description: 'Удобное меню установленных модификаций.',
+    category: 'Игровой интерфейс',
+  },
+]
+
 export const resourceGroups: ResourceGroup[] = [
   {
-    id: 'mods',
-    title: 'Моды и загрузчик',
-    subtitle: 'Мод-платформа и проверенные дополнения, которые помогают миру работать плавно и выглядеть именно так, как задумано.',
+    id: 'technologies',
+    title: 'Технологии',
+    subtitle: 'Открытые инструменты и платформы, на которых работают лаунчер, сайт и игровые интерфейсы AnireilSAO.',
     entries: [
       {
-        id: 'fabric', name: 'Fabric Loader & Fabric API', category: 'Загрузчик и API',
+        id: 'fabric', name: 'Fabric Loader & Fabric API', category: 'Мод-загрузчик и API',
         note: 'Основа клиентской модификации AnireilSAO и совместимых модов.',
         href: 'https://fabricmc.net/',
       },
-      {
-        id: 'sodium', name: 'Sodium', category: 'Оптимизация графики',
-        note: 'Более эффективный рендеринг Minecraft.',
-        href: 'https://modrinth.com/mod/sodium',
-      },
-      {
-        id: 'iris', name: 'Iris Shaders', category: 'Шейдеры',
-        note: 'Поддержка шейдеров в Fabric-сборках.',
-        href: 'https://modrinth.com/mod/iris',
-      },
-      {
-        id: 'lithium', name: 'Lithium', category: 'Оптимизация логики',
-        note: 'Оптимизация игровых вычислений и тиков.',
-        href: 'https://modrinth.com/mod/lithium',
-      },
-      {
-        id: 'ferrite-core', name: 'FerriteCore', category: 'Оптимизация памяти',
-        note: 'Помогает сократить использование оперативной памяти.',
-        href: 'https://modrinth.com/mod/ferrite-core',
-      },
-      {
-        id: 'immediatelyfast', name: 'ImmediatelyFast', category: 'Интерфейс и рендер',
-        note: 'Ускоряет обработку интерфейса и отдельных элементов рендера.',
-        href: 'https://modrinth.com/mod/immediatelyfast',
-      },
-      {
-        id: 'entityculling', name: 'Entity Culling', category: 'Оптимизация рендера',
-        note: 'Не отображает объекты, которые не видны игроку.',
-        href: 'https://modrinth.com/mod/entityculling',
-      },
-      {
-        id: 'modmenu', name: 'Mod Menu', category: 'Игровой интерфейс',
-        note: 'Удобное меню установленных модификаций.',
-        href: 'https://modrinth.com/mod/modmenu',
-      },
-    ],
-  },
-  {
-    id: 'web-tech',
-    title: 'Технологии лаунчера и сайта',
-    subtitle: 'Открытые инструменты, на которых строятся приложение, сайт и интерфейсы проекта.',
-    entries: [
       {
         id: 'tauri', name: 'Tauri', category: 'Технология лаунчера',
         note: 'Лёгкая основа настольного приложения AnireilSAO.',

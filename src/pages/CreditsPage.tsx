@@ -1,7 +1,15 @@
 import { ArrowUpRight, Boxes, ExternalLink, Heart, Map, Package, Sparkles, Users } from 'lucide-react'
 import { Reveal } from '../components/Reveal'
 import { SkinAvatar } from '../components/SkinAvatar'
-import { aincradMap, assetCredits, credits, resourceGroups } from '../data/credits'
+import { useManifest } from '../hooks/useManifest'
+import {
+  aincradMap,
+  assetCredits,
+  credits,
+  fallbackApprovedMods,
+  resourceGroups,
+  type ApprovedModCredit,
+} from '../data/credits'
 
 const peopleGroups = [
   { kind: 'tester', title: 'Друзья и первые тестеры', subtitle: 'Тем, кто помогал проверять, предлагал идеи и смотрел на проект со стороны.' },
@@ -10,6 +18,21 @@ const peopleGroups = [
 
 export function CreditsPage() {
   const founder = credits.find((item) => item.kind === 'founder')!
+  const { manifest, loading: manifestLoading, error: manifestError } = useManifest()
+
+  const manifestMods = (manifest?.optional_mods ?? []).filter(
+    (mod) => typeof mod.id === 'string' && mod.id.trim().length > 0 && mod.name.trim().length > 0,
+  )
+  const useFallbackMods = manifestLoading || manifestError || !manifest || manifestMods.length === 0
+
+  const approvedMods: ApprovedModCredit[] = useFallbackMods
+    ? fallbackApprovedMods
+    : manifestMods.map((mod) => ({
+        id: mod.id!,
+        name: mod.name,
+        description: mod.description?.trim() || 'Описание пока не добавлено в manifest.json.',
+        category: mod.category?.trim() || 'Одобренный мод',
+      }))
 
   return (
     <div className="page-width inner-page credits-page">
@@ -103,6 +126,44 @@ export function CreditsPage() {
             <Boxes size={21} />
           </div>
         </Reveal>
+
+        <section className="credits-resource-group" aria-labelledby="approved-mods-title">
+          <Reveal>
+            <div className="section-heading section-heading-row">
+              <div>
+                <span className="section-overline">
+                  {useFallbackMods ? 'РЕЗЕРВНЫЙ СПИСОК' : 'ИЗ MANIFEST.JSON'}
+                </span>
+                <h2 id="approved-mods-title">Одобренные моды (Modrinth)</h2>
+                <p>Список дополнительных модов синхронизируется с manifest.json проекта.</p>
+              </div>
+              <ExternalLink size={18} />
+            </div>
+          </Reveal>
+          <div className="credits-grid tech-grid items-stretch">
+            {approvedMods.map((mod, index) => (
+              <Reveal key={mod.id} delay={index * 0.025} className="h-full">
+                <article className="glass-panel credit-card h-full flex flex-col">
+                  <span className="credit-small-mark">✧</span>
+                  <h3>{mod.name}</h3>
+                  <strong>{mod.category}</strong>
+                  <p>{mod.description}</p>
+                  <div className="resource-credit-actions mt-auto pt-4">
+                    <a
+                      className="button button-soft"
+                      href={`https://modrinth.com/mod/${mod.id}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Открыть мод ${mod.name} на Modrinth`}
+                    >
+                      Страница Modrinth <ArrowUpRight size={14} />
+                    </a>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </section>
 
         {resourceGroups.map((group) => (
           <section className="credits-resource-group" key={group.id}>
