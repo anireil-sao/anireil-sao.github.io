@@ -1,0 +1,79 @@
+0 verbose cli /opt/nvm/versions/node/v22.16.0/bin/node /opt/nvm/versions/node/v22.16.0/bin/npm
+1 info using npm@10.9.2
+2 info using node@v22.16.0
+3 silly config load:file:/opt/nvm/versions/node/v22.16.0/lib/node_modules/npm/npmrc
+4 silly config load:file:/mnt/data/anireilsao-site/.npmrc
+5 silly config load:file:/home/oai/.npmrc
+6 silly config load:file:/opt/nvm/versions/node/v22.16.0/etc/npmrc
+7 verbose title npm install
+8 verbose argv "install" "--offline" "--no-audit" "--no-fund"
+9 verbose logfile logs-max:10 dir:/home/oai/.npm/_logs/2026-12-28T13_33_31_125Z-
+10 verbose logfile /home/oai/.npm/_logs/2026-12-28T13_33_31_125Z-debug-0.log
+11 silly logfile start cleaning logs, removing 3 files
+12 silly packumentCache heap:2197815296 maxSize:549453824 maxEntrySize:274726912
+13 silly logfile done cleaning log files
+14 silly idealTree buildDeps
+15 silly fetch manifest framer-motion@^12.23.24
+16 silly packumentCache full:https://registry.npmjs.org/framer-motion cache-miss
+17 silly fetch manifest lucide-react@^0.468.0
+18 silly packumentCache full:https://registry.npmjs.org/lucide-react cache-miss
+19 silly fetch manifest react@^19.2.0
+20 silly packumentCache full:https://registry.npmjs.org/react cache-miss
+21 silly fetch manifest react-dom@^19.2.0
+22 silly packumentCache full:https://registry.npmjs.org/react-dom cache-miss
+23 silly fetch manifest react-router-dom@^7.10.1
+24 silly packumentCache full:https://registry.npmjs.org/react-router-dom cache-miss
+25 silly fetch manifest skinview3d@^3.4.1
+26 silly packumentCache full:https://registry.npmjs.org/skinview3d cache-miss
+27 silly fetch manifest @types/react@^19.2.7
+28 silly packumentCache full:https://registry.npmjs.org/@types%2freact cache-miss
+29 silly fetch manifest @types/react-dom@^19.2.3
+30 silly packumentCache full:https://registry.npmjs.org/@types%2freact-dom cache-miss
+31 silly fetch manifest @vitejs/plugin-react@^5.1.1
+32 silly packumentCache full:https://registry.npmjs.org/@vitejs%2fplugin-react cache-miss
+33 silly fetch manifest autoprefixer@^10.4.22
+34 silly packumentCache full:https://registry.npmjs.org/autoprefixer cache-miss
+35 silly fetch manifest postcss@^8.5.6
+36 silly packumentCache full:https://registry.npmjs.org/postcss cache-miss
+37 silly fetch manifest tailwindcss@^3.4.18
+38 silly packumentCache full:https://registry.npmjs.org/tailwindcss cache-miss
+39 silly fetch manifest typescript@~5.9.3
+40 silly packumentCache full:https://registry.npmjs.org/typescript cache-miss
+41 silly fetch manifest vite@^7.2.2
+42 silly packumentCache full:https://registry.npmjs.org/vite cache-miss
+43 silly placeDep ROOT @types/react@ OK for: anireilsao-official-site@1.0.0 want: ^19.2.7
+44 silly placeDep ROOT @types/react-dom@ OK for: anireilsao-official-site@1.0.0 want: ^19.2.3
+45 silly placeDep ROOT @vitejs/plugin-react@ OK for: anireilsao-official-site@1.0.0 want: ^5.1.1
+46 silly placeDep ROOT autoprefixer@ OK for: anireilsao-official-site@1.0.0 want: ^10.4.22
+47 silly placeDep ROOT framer-motion@ OK for: anireilsao-official-site@1.0.0 want: ^12.23.24
+48 silly placeDep ROOT lucide-react@ OK for: anireilsao-official-site@1.0.0 want: ^0.468.0
+49 silly placeDep ROOT postcss@ OK for: anireilsao-official-site@1.0.0 want: ^8.5.6
+50 silly placeDep ROOT react@ OK for: anireilsao-official-site@1.0.0 want: ^19.2.0
+51 silly placeDep ROOT react-dom@ OK for: anireilsao-official-site@1.0.0 want: ^19.2.0
+52 silly placeDep ROOT react-router-dom@ OK for: anireilsao-official-site@1.0.0 want: ^7.10.1
+53 silly placeDep ROOT skinview3d@ OK for: anireilsao-official-site@1.0.0 want: ^3.4.1
+54 silly placeDep ROOT tailwindcss@ OK for: anireilsao-official-site@1.0.0 want: ^3.4.18
+55 silly placeDep ROOT typescript@ OK for: anireilsao-official-site@1.0.0 want: ~5.9.3
+56 silly placeDep ROOT vite@ OK for: anireilsao-official-site@1.0.0 want: ^7.2.2
+57 verbose stack Error: request to https://registry.npmjs.org/@types%2freact failed: cache mode is 'only-if-cached' but no cached response is available.
+57 verbose stack     at cacheFetch (/opt/nvm/versions/node/v22.16.0/lib/node_modules/npm/node_modules/make-fetch-happen/lib/cache/index.js:12:13)
+57 verbose stack     at async fetch (/opt/nvm/versions/node/v22.16.0/lib/node_modules/npm/node_modules/make-fetch-happen/lib/fetch.js:98:7)
+57 verbose stack     at async RegistryFetcher.packument (/opt/nvm/versions/node/v22.16.0/lib/node_modules/npm/node_modules/pacote/lib/registry.js:90:19)
+57 verbose stack     at async RegistryFetcher.manifest (/opt/nvm/versions/node/v22.16.0/lib/node_modules/npm/node_modules/pacote/lib/registry.js:128:23)
+57 verbose stack     at async #fetchManifest (/opt/nvm/versions/node/v22.16.0/lib/node_modules/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js:1202:20)
+57 verbose stack     at async #nodeFromEdge (/opt/nvm/versions/node/v22.16.0/lib/node_modules/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js:1040:19)
+57 verbose stack     at async #buildDepStep (/opt/nvm/versions/node/v22.16.0/lib/node_modules/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js:904:11)
+57 verbose stack     at async Arborist.buildIdealTree (/opt/nvm/versions/node/v22.16.0/lib/node_modules/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js:181:7)
+57 verbose stack     at async Promise.all (index 1)
+57 verbose stack     at async Arborist.reify (/opt/nvm/versions/node/v22.16.0/lib/node_modules/npm/node_modules/@npmcli/arborist/lib/arborist/reify.js:131:5)
+58 error code ENOTCACHED
+59 error request to https://registry.npmjs.org/@types%2freact failed: cache mode is 'only-if-cached' but no cached response is available.
+60 silly unfinished npm timer reify 1798464811980
+61 silly unfinished npm timer reify:loadTrees 1798464811981
+62 verbose cwd /mnt/data/anireilsao-site
+63 verbose os Linux 6.18.64
+64 verbose node v22.16.0
+65 verbose npm  v10.9.2
+66 verbose exit 1
+67 verbose code 1
+68 error A complete log of this run can be found in: /home/oai/.npm/_logs/2026-12-28T13_33_31_125Z-debug-0.log
