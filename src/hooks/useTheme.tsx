@@ -8,17 +8,30 @@ type ThemeContextValue = {
 }
 
 const ThemeContext = createContext<ThemeContextValue | null>(null)
+const STORAGE_KEY = 'anireilsao.theme'
 
 function getLocalMode(): ThemeMode {
   const hour = new Date().getHours()
   return hour >= 6 && hour < 19 ? 'day' : 'night'
 }
 
+function readInitialPreference(): ThemePreference {
+  let stored: string | null = null
+  try {
+    stored = window.localStorage.getItem(STORAGE_KEY)
+  } catch {
+    // Storage can be unavailable in restricted browser contexts.
+  }
+
+  const preference: ThemePreference = stored === 'day' || stored === 'night' ? stored : 'auto'
+  const initialTheme: ThemeMode = preference === 'auto' ? getLocalMode() : preference
+  document.documentElement.dataset.theme = initialTheme
+  document.documentElement.style.colorScheme = initialTheme === 'day' ? 'light' : 'dark'
+  return preference
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [preference, setPreference] = useState<ThemePreference>(() => {
-    const stored = localStorage.getItem('anireilsao.theme')
-    return stored === 'day' || stored === 'night' ? stored : 'auto'
-  })
+  const [preference, setPreference] = useState<ThemePreference>(readInitialPreference)
   const [clockMode, setClockMode] = useState<ThemeMode>(getLocalMode)
 
   useEffect(() => {
@@ -33,7 +46,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     document.documentElement.style.colorScheme = theme === 'day' ? 'light' : 'dark'
-    localStorage.setItem('anireilsao.theme', preference)
+    try {
+      window.localStorage.setItem(STORAGE_KEY, preference)
+    } catch {
+      // The current session still works when storage is disabled.
+    }
   }, [theme, preference])
 
   const value = useMemo(() => ({
