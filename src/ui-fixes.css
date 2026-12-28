@@ -1,0 +1,91 @@
+/* Shared UI motion and daylight contrast overrides. */
+:root { --motion-curve: cubic-bezier(0.22, 1, 0.36, 1); --motion-duration: 220ms; }
+
+.feature-grid { align-items: stretch; grid-auto-rows: 1fr; }
+.feature-grid > * { min-width: 0; height: 100%; }
+.feature-grid .feature-card { width: 100%; height: 100%; }
+.feature-card > div { flex: 1; min-width: 0; }
+.feature-card h3 { font-size: 20px; line-height: 1.12; }
+
+.glass-panel.feature-card, .news-preview-card, .news-entry, .rule-card, .mod-card, .faq-item, .credit-card, .founder-card {
+  transition: transform var(--motion-duration) var(--motion-curve), opacity var(--motion-duration) var(--motion-curve);
+}
+.glass-panel.feature-card:hover, .news-preview-card:hover, .news-entry:hover, .rule-card:hover, .mod-card:hover, .faq-item:hover, .credit-card:hover, .founder-card:hover {
+  transform: translate3d(0, -4px, 0); border-color: rgba(217, 142, 43, .42);
+}
+.button, .server-chip, .theme-toggle, .mobile-menu-button, .nav-link, .mobile-nav-link, .text-link, .footer-links a, .credit-card > a, .rules-bottom-link a, .news-entry-trigger, .faq-item summary, .model-switch button, .toast-close, .back-to-top {
+  transition: transform var(--motion-duration) var(--motion-curve), opacity var(--motion-duration) var(--motion-curve);
+}
+.button:hover, .server-chip:hover, .theme-toggle:hover, .mobile-menu-button:hover, .nav-link:hover, .mobile-nav-link:hover, .text-link:hover, .footer-links a:hover, .credit-card > a:hover, .rules-bottom-link a:hover, .news-entry-trigger:hover, .faq-item summary:hover, .model-switch button:hover, .back-to-top:hover {
+  transform: translate3d(0, -2px, 0);
+}
+.button:active, .server-chip:active, .theme-toggle:active, .mobile-menu-button:active, .nav-link:active, .mobile-nav-link:active, .text-link:active, .footer-links a:active, .credit-card > a:active, .rules-bottom-link a:active, .news-entry-trigger:active, .faq-item summary:active, .model-switch button:active, .back-to-top:active {
+  transform: scale(.98);
+}
+.button:disabled:hover { transform: none; }
+.button-glass:hover, .server-chip:hover, .nav-link:hover, .mobile-nav-link:hover { border-color: rgba(217, 142, 43, .55); }
+.text-link:hover { gap: 8px; }
+
+:root:not([data-theme='night']) .scenic-wash {
+  background: linear-gradient(180deg, transparent 8%, rgba(237, 244, 249, .12) 42%, rgba(238, 244, 248, .85) 100%), rgba(248, 250, 255, .28);
+}
+:root:not([data-theme='night']) .hero-section::before {
+  content: ''; position: absolute; z-index: 0; pointer-events: none; top: 0; bottom: 0; left: -28px;
+  width: min(890px, calc(100vw - 18px)); border-radius: 28px;
+  background: linear-gradient(90deg, rgba(248, 250, 255, 0.90) 0%, rgba(248, 250, 255, 0.64) 48%, rgba(248, 250, 255, 0.08) 82%);
+}
+.hero-section > * { position: relative; z-index: 1; }
+:root:not([data-theme='night']) .hero-title, :root:not([data-theme='night']) .page-intro h1 { color: #0F172A; text-shadow: none; }
+:root:not([data-theme='night']) .hero-title span { color: #D97706; }
+:root:not([data-theme='night']) .hero-subtitle, :root:not([data-theme='night']) .page-intro p, :root:not([data-theme='night']) .auth-side-note h2 { color: #1E293B; text-shadow: none; }
+:root:not([data-theme='night']) .hero-description, :root:not([data-theme='night']) .hero-scroll, :root:not([data-theme='night']) .auth-side-note > p { color: #334155; text-shadow: none; }
+:root:not([data-theme='night']) .hero-scroll svg { color: #D97706; }
+:root:not([data-theme='night']) .button-glass {
+  color: #0F172A; background: rgba(255,255,255,.88); border: 1px solid rgba(15,23,42,.16);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+:root:not([data-theme='night']) .button-glass:hover { background: rgba(255,255,255,.96); border-color: rgba(217,142,43,.55); }
+:root:not([data-theme='night']) .server-chip {
+  color: #0F172A; background: rgba(255,255,255,.92); border-color: rgba(15,23,42,.18);
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+}
+:root:not([data-theme='night']) .server-chip:hover { background: #fff; }
+:root:not([data-theme='night']) .chip-divider { background: rgba(15,23,42,.22); }
+:root:not([data-theme='night']) .manifest-status { color: #334155; text-shadow: none; }
+
+.skin-avatar {
+  width: 58px; height: 58px; border: 1px solid rgba(148,163,184,.35); border-radius: 13px;
+  background: var(--glass-strong); box-shadow: inset 0 0 0 1px rgba(255,255,255,.16);
+}
+.skin-avatar img {
+  position: relative; inset: auto; display: block; width: 100%; height: 100%;
+  max-width: 100%; object-fit: cover; image-rendering: pixelated; image-rendering: crisp-edges;
+}
+.avatar-loading { display: block; width: 100%; height: 100%; background: var(--glass-soft); }
+.profile-avatar { width: 64px; height: 64px; border-radius: 14px; }
+.founder-avatar { width: 60px !important; height: 60px !important; border-radius: 13px !important; }
+
+.theme-toggle-thumb, .news-entry-toggle, .faq-item summary span, .scenic-image {
+  transition-duration: 220ms; transition-timing-function: var(--motion-curve);
+}
+
+@media (max-width: 760px) {
+  :root:not([data-theme='night']) .hero-section::before {
+    left: -17px; width: calc(100vw - 2px);
+    background: linear-gradient(90deg, rgba(248,250,255,.94) 0%, rgba(248,250,255,.78) 64%, rgba(248,250,255,.2) 100%);
+  }
+  .profile-avatar { width: 58px; height: 58px; }
+  .founder-avatar { width: 58px !important; height: 58px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glass-panel.feature-card, .news-preview-card, .news-entry, .rule-card, .mod-card, .faq-item, .credit-card, .founder-card,
+  .button, .server-chip, .theme-toggle, .mobile-menu-button, .nav-link, .mobile-nav-link, .text-link, .footer-links a,
+  .credit-card > a, .rules-bottom-link a, .news-entry-trigger, .faq-item summary, .model-switch button, .toast-close, .back-to-top {
+    transition-duration: .01ms !important;
+  }
+  .glass-panel.feature-card:hover, .news-preview-card:hover, .news-entry:hover, .rule-card:hover, .mod-card:hover, .faq-item:hover,
+  .credit-card:hover, .founder-card:hover, .button:hover, .server-chip:hover, .theme-toggle:hover, .mobile-menu-button:hover,
+  .nav-link:hover, .mobile-nav-link:hover, .text-link:hover, .footer-links a:hover, .credit-card > a:hover, .rules-bottom-link a:hover,
+  .news-entry-trigger:hover, .faq-item summary:hover, .model-switch button:hover, .back-to-top:hover { transform: none; }
+}

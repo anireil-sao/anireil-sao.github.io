@@ -1,38 +1,28 @@
-# Результат проверки сборки
+# AnireilSAO — UI/UX update status
 
-Дата проверки: 28 декабря 2026 года.
+## Изменения
 
-## Production build
+1. Светлая тема: добавлена заданная pearl-подложка Hero, дневная вуаль поверх фонового арта, контрастные заголовки и тёмные кнопка входа/серверный чип. Существующие правила тёмной темы не изменялись.
+2. SkinAvatar: PNG загружается с `crossOrigin = 'anonymous'`; лицо (8, 8, 8, 8) и overlay/hat (40, 8, 8, 8) компонуются на offscreen canvas 64×64 с отключённым сглаживанием. При ошибке используется `/default-skin.png`. Размер аватара ограничен 58–64 px.
+3. Фоновый слой остаётся смонтированным в Layout. Анимация маршрута применяется только к outlet-контенту. Тема из localStorage синхронно применяется до первого paint. Оба WebP-фона предзагружаются.
+4. Сетка четырёх особенностей растягивает все карточки до одинаковой высоты.
+5. Для карточек, кнопок, чипов и ссылок используется единая кривая cubic-bezier(0.22, 1, 0.36, 1) и длительность 220 ms; hover/press анимируют transform/opacity. Добавлен prefers-reduced-motion.
 
-Команда `npm run build` была запущена:
+## Защищённые интеграции
 
-```bash
-npm run build
-```
+Не изменялись: `src/config.ts`, `src/lib/api.ts`, `src/lib/manifest.ts`, `src/hooks/useAuth.tsx`, внешний Releases `manifest.json` и `.github/workflows/build.yml`.
 
-Результат: **не удалось завершить production-сборку в текущем рабочем окружении**. Сначала требуется установить зависимости проекта, однако доступ к npm registry из окружения недоступен:
+## Проверки
 
-- `npm ping` завершился с `EAI_AGAIN` при обращении к `registry.npmjs.org` (ошибка DNS/сети).
-- `npm install --offline --no-audit --no-fund` завершился с `ENOTCACHED`: метаданные `@types/react` отсутствуют в локальном npm-кэше.
-- Поэтому `npm run build` останавливается на `tsc -b` с ошибками отсутствующих пакетов (`react`, `react-router-dom`, `framer-motion`, `lucide-react`, `skinview3d`, `vite` и типы React). Vite production bundling не запускается.
+- TypeScript/TSX syntax parse: **20 файлов, 0 синтаксических диагностик**.
+- CSS parse: **успешно**.
+- `aincrad-day.webp`, `aincrad-night.webp` и `/default-skin.png` присутствуют.
+- `npm run build`: **не завершён**. В текущем окружении зависимости проекта не установлены; `tsc -b` останавливается с TS2307 (не найдены React/Vite и связанные пакеты) до запуска Vite.
+- `npm install` не смог завершиться: сеть/DNS до `registry.npmjs.org` недоступны (EAI_AGAIN); локальный npm cache пуст.
 
-Это **не подтверждает наличие ошибок в исходном TypeScript-коде**: компилятор не может разрешить импорты, поскольку `node_modules` не установлен. И одновременно это не позволяет честно заявить, что полная проверка TypeScript/Vite прошла.
-
-## Дополнительная проверка исходников
-
-Все 20 файлов `.ts` и `.tsx` прошли синтаксическую транспиляцию встроенным TypeScript `transpileModule`:
-
-- Проверено файлов: 20
-- Синтаксических диагностик: 0
-- Полная проверка типов: не выполнена (нет зависимостей и деклараций React)
-
-Подробный вывод команды `npm run build` находится в `npm-run-build.log`. Ошибки установки зависимостей — в `npm-registry-diagnostic.log` и `npm-install-offline.log`. Результат синтаксической проверки — в `ts-syntax-check.json`.
-
-## Как завершить проверку на машине с доступом к npm
+Полную production-сборку нужно повторить в среде с доступом к npm:
 
 ```bash
-npm install
+npm install --no-audit --no-fund
 npm run build
 ```
-
-После успешной сборки Vite создаст `dist/`. Для Cloudflare Pages используется корневая папка проекта, команда сборки `npm run build` и каталог вывода `dist`.

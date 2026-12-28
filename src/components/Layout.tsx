@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation, useOutlet } from 'react-router-dom'
 import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
 import { Castle, ChevronUp, CircleUserRound, Moon, Newspaper, ShieldCheck, Sun, Star, Menu, X, ArrowUpRight } from 'lucide-react'
 import { useTheme } from '../hooks/useTheme'
@@ -61,7 +61,7 @@ function Header() {
       </div>
       <AnimatePresence>
         {menuOpen && (
-          <motion.nav className="mobile-nav" initial={reduce ? false : { opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.18 }}>
+          <motion.nav className="mobile-nav" initial={reduce ? false : { opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}>
             {navigation.map(({ to, label, icon: Icon }) => (
               <NavLink key={to} to={to} end={to === '/'} className={({ isActive }) => `mobile-nav-link ${isActive ? 'active' : ''}`} onClick={() => setMenuOpen(false)}>
                 <Icon size={17} /><span>{label}</span><ArrowUpRight size={14} />
@@ -92,6 +92,9 @@ export function Layout() {
   const { scrollY } = useScroll()
   const opacity = useTransform(scrollY, [250, 500], [0, 1])
   const [showTop, setShowTop] = useState(false)
+  const location = useLocation()
+  const outlet = useOutlet()
+  const reduce = useReducedMotion()
   useEffect(() => {
     const handler = () => setShowTop(window.scrollY > 450)
     handler()
@@ -102,7 +105,19 @@ export function Layout() {
     <div className="app-shell">
       <ScenicBackground />
       <Header />
-      <main className="main-content"><Outlet /></main>
+      <main className="main-content">
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={location.pathname}
+            initial={reduce ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? undefined : { opacity: 0, y: -5 }}
+            transition={{ duration: reduce ? 0 : 0.2, ease: [0.22, 1, 0.36, 1] }}
+          >
+            {outlet}
+          </motion.div>
+        </AnimatePresence>
+      </main>
       <Footer />
       <motion.button className="back-to-top" style={{ opacity, pointerEvents: showTop ? 'auto' : 'none' }} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Наверх" tabIndex={showTop ? 0 : -1}>
         <ChevronUp size={20} />

@@ -69,10 +69,10 @@ export function HomePage() {
 
       <section id="world" className="page-width content-section world-section">
         <Reveal><div className="section-heading"><span className="section-overline">МИР ANIREILSAO</span><h2>Больше, чем просто сервер</h2><p>Каждая деталь работает на ощущение настоящего приключения.</p></div></Reveal>
-        <div className="feature-grid">
+        <div className="feature-grid items-stretch">
           {features.map(({ icon: Icon, title, text }, index) => (
             <Reveal key={title} delay={index * 0.06}>
-              <article className="glass-panel feature-card"><span className="feature-icon"><Icon size={22} strokeWidth={1.65} /></span><div><span className="feature-index">0{index + 1}</span><h3>{title}</h3><p>{text}</p></div><span className="feature-corner" /></article>
+              <article className="glass-panel feature-card h-full flex flex-col"><span className="feature-icon"><Icon size={22} strokeWidth={1.65} /></span><div><span className="feature-index">0{index + 1}</span><h3>{title}</h3><p>{text}</p></div><span className="feature-corner" /></article>
             </Reveal>
           ))}
         </div>
