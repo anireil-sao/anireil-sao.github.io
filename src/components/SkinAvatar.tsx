@@ -1,72 +1,86 @@
 import { useEffect, useState } from 'react'
 import { resolveSkinUrl } from '../lib/api'
 
-const FALLBACK_SKIN = '/default-skin.png'
-const OUTPUT_SIZE = 64
+const headCache = new Map<string, string>()
 
-function cropHead(image: HTMLImageElement): string | null {
-  const width = image.naturalWidth
-  const height = image.naturalHeight
-  if (!((width === 64 && (height === 32 || height === 64)) || (width === 128 && height === 128))) return null
-
-  const scale = width / 64
+function extractHeadDataUrl(img: HTMLImageElement): string {
   const canvas = document.createElement('canvas')
-  canvas.width = OUTPUT_SIZE
-  canvas.height = OUTPUT_SIZE
-  const context = canvas.getContext('2d')
-  if (!context) return null
-
-  context.imageSmoothingEnabled = false
-  context.clearRect(0, 0, OUTPUT_SIZE, OUTPUT_SIZE)
-  context.drawImage(image, 8 * scale, 8 * scale, 8 * scale, 8 * scale, 0, 0, OUTPUT_SIZE, OUTPUT_SIZE)
-
-  // Legacy 64x32 skins do not have a separate head overlay region.
-  if (height >= 64 * scale) {
-    context.drawImage(image, 40 * scale, 8 * scale, 8 * scale, 8 * scale, 0, 0, OUTPUT_SIZE, OUTPUT_SIZE)
+  canvas.width = 64
+  canvas.height = 64
+  const ctx = canvas.getContext('2d')
+  if (!ctx) return ''
+  ctx.imageSmoothingEnabled = false
+  // Base face (8,8,8,8)
+  ctx.drawImage(img, 8, 8, 8, 8, 0, 0, 64, 64)
+  // Hat / hair overlay (40,8,8,8) if present
+  if (img.naturalWidth >= 64 && img.naturalHeight >= 32) {
+    ctx.drawImage(img, 40, 8, 8, 8, 0, 0, 64, 64)
   }
-
   return canvas.toDataURL('image/png')
 }
 
-export function SkinAvatar({ username, className = '', version = 'default' }: { username: string; className?: string; version?: string }) {
-  const [avatar, setAvatar] = useState<string | null>(null)
-  const [fallbackFailed, setFallbackFailed] = useState(false)
-  const skinPath = `/skins/${encodeURIComponent(username)}.png?v=${encodeURIComponent(version)}`
-  const skinUrl = resolveSkinUrl(skinPath)
+export function SkinAvatar({
+  username,
+  className = '',
+  version = 'default',
+}: {
+  username: string
+  className?: string
+  version?: string
+}) {
+  const skinUrl = resolveSkinUrl(
+    `/skins/${encodeURIComponent(username)}.png?v=${encodeURIComponent(version)}`
+  )
+  const cacheKey = `${username}:${version}`
+  const [avatarUrl, setAvatarUrl] = useState<string | null>(
+    () => headCache.get(cacheKey) ?? null
+  )
+  const [failed, setFailed] = useState(false)
 
   useEffect(() => {
-    let disposed = false
-    setAvatar(null)
-    setFallbackFailed(false)
-
-    const loadAndCrop = (source: string, isFallback: boolean) => {
-      const image = new Image()
-      image.crossOrigin = 'anonymous'
-      image.onload = () => {
-        if (disposed) return
-        const cropped = cropHead(image)
-        if (cropped) {
-          setAvatar(cropped)
-          return
-        }
-        if (!isFallback) loadAndCrop(FALLBACK_SKIN, true)
-        else setFallbackFailed(true)
-      }
-      image.onerror = () => {
-        if (disposed) return
-        if (!isFallback) loadAndCrop(FALLBACK_SKIN, true)
-        else setFallbackFailed(true)
-      }
-      image.src = source
+    setFailed(false)
+    const cached = headCache.get(cacheKey)
+    if (cached) {
+      setAvatarUrl(cached)
+      return
     }
-
-    loadAndCrop(skinUrl ?? FALLBACK_SKIN, !skinUrl)
-    return () => { disposed = true }
-  }, [skinUrl, username, version])
+    if (!skinUrl) {
+      setFailed(true)
+      return
+    }
+    let cancelled = false
+    const img = new Image()
+    img.crossOrigin = 'anonymous'
+    img.onload = () => {
+      if (cancelled) return
+      try {
+        const dataUrl = extractHeadDataUrl(img)
+        if (dataUrl) {
+          headCache.set(cacheKey, dataUrl)
+          setAvatarUrl(dataUrl)
+        } else {
+          setFailed(true)
+        }
+      } catch {
+        setFailed(true)
+      }
+    }
+    img.onerror = () => {
+      if (!cancelled) setFailed(true)
+    }
+    img.src = skinUrl
+    return () => {
+      cancelled = true
+    }
+  }, [cacheKey, skinUrl])
 
   return (
     <span className={`skin-avatar ${className}`} aria-label={`Скин игрока ${username}`}>
-      {avatar ? <img src={avatar} alt="" /> : fallbackFailed ? <span className="avatar-fallback">{username.slice(0, 1).toUpperCase()}</span> : <span className="avatar-loading" aria-hidden="true" />}
+      {!failed && avatarUrl ? (
+        <img src={avatarUrl} alt="" draggable={false} />
+      ) : (
+        <span className="avatar-fallback">{username.slice(0, 1).toUpperCase()}</span>
+      )}
     </span>
   )
 }

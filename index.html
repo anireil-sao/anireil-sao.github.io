@@ -4,8 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#dce9f5" />
-    <link rel="preload" as="image" href="/aincrad-day.webp" fetchpriority="high" />
-    <link rel="preload" as="image" href="/aincrad-night.webp" />
     <meta name="description" content="AnireilSAO — тематический Minecraft-сервер по Sword Art Online. Поднимись над облаками. Этаж 1 открыт." />
     <meta property="og:title" content="AnireilSAO — Этаж 1 открыт" />
     <meta property="og:description" content="Мир Sword Art Online внутри Minecraft. Создай персонажа, выбери скин и начни своё приключение." />
@@ -15,7 +13,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  </head>
+    <link rel="preload" as="image" href="/aincrad-day.webp" />
+  <link rel="preload" as="image" href="/aincrad-night.webp" />
+  <script>
+    (function () {
+      try {
+        var pref = localStorage.getItem('anireilsao.theme');
+        var hour = new Date().getHours();
+        var mode = (pref === 'day' || pref === 'night') ? pref : (hour >= 6 && hour < 19 ? 'day' : 'night');
+        document.documentElement.dataset.theme = mode;
+        document.documentElement.style.colorScheme = mode === 'day' ? 'light' : 'dark';
+      } catch (e) {}
+    })();
+  </script>
+</head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>

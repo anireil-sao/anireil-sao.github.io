@@ -1,42 +1,38 @@
-# AnireilSAO — UI/UX update status
+# Результат проверки сборки
 
-## Изменения
+Дата проверки: 28 декабря 2026 года.
 
-1. Светлая тема: добавлена заданная pearl-подложка Hero, дневная вуаль поверх фонового арта, контрастные заголовки и тёмные кнопка входа/серверный чип. Существующие правила тёмной темы не изменялись.
-2. SkinAvatar: PNG загружается с `crossOrigin = 'anonymous'`; лицо (8, 8, 8, 8) и overlay/hat (40, 8, 8, 8) компонуются на offscreen canvas 64×64 с отключённым сглаживанием. При ошибке используется `/default-skin.png`. Размер аватара ограничен 58–64 px.
-3. Фоновый слой остаётся смонтированным в Layout. Анимация маршрута применяется только к outlet-контенту. Тема из localStorage синхронно применяется до первого paint. Оба WebP-фона предзагружаются.
-4. Сетка четырёх особенностей растягивает все карточки до одинаковой высоты.
-5. Для карточек, кнопок, чипов и ссылок используется единая кривая cubic-bezier(0.22, 1, 0.36, 1) и длительность 220 ms; hover/press анимируют transform/opacity. Добавлен prefers-reduced-motion.
+## Production build
 
-## Защищённые интеграции
-
-Не изменялись: `src/config.ts`, `src/lib/api.ts`, `src/lib/manifest.ts`, `src/hooks/useAuth.tsx`, внешний Releases `manifest.json` и `.github/workflows/build.yml`.
-
-## Проверки
-
-- TypeScript/TSX syntax parse: **20 файлов, 0 синтаксических диагностик**.
-- CSS parse: **успешно**.
-- `aincrad-day.webp`, `aincrad-night.webp` и `/default-skin.png` присутствуют.
-- `npm run build`: **не завершён**. В текущем окружении зависимости проекта не установлены; `tsc -b` останавливается с TS2307 (не найдены React/Vite и связанные пакеты) до запуска Vite.
-- `npm install` не смог завершиться: сеть/DNS до `registry.npmjs.org` недоступны (EAI_AGAIN); локальный npm cache пуст.
-
-Полную production-сборку нужно повторить в среде с доступом к npm:
+Команда `npm run build` была запущена:
 
 ```bash
-npm install --no-audit --no-fund
 npm run build
 ```
 
+Результат: **не удалось завершить production-сборку в текущем рабочем окружении**. Сначала требуется установить зависимости проекта, однако доступ к npm registry из окружения недоступен:
 
-## Подтверждение CI/CD (28 декабря 2026)
+- `npm ping` завершился с `EAI_AGAIN` при обращении к `registry.npmjs.org` (ошибка DNS/сети).
+- `npm install --offline --no-audit --no-fund` завершился с `ENOTCACHED`: метаданные `@types/react` отсутствуют в локальном npm-кэше.
+- Поэтому `npm run build` останавливается на `tsc -b` с ошибками отсутствующих пакетов (`react`, `react-router-dom`, `framer-motion`, `lucide-react`, `skinview3d`, `vite` и типы React). Vite production bundling не запускается.
 
-После отправки UI-исправлений в commit `dbb1abc668c4a508551d47649dd0bf3fa959cbbd` GitHub Actions успешно выполнил оба задания:
+Это **не подтверждает наличие ошибок в исходном TypeScript-коде**: компилятор не может разрешить импорты, поскольку `node_modules` не установлен. И одновременно это не позволяет честно заявить, что полная проверка TypeScript/Vite прошла.
 
-- `npm install --no-audit --no-fund` — **success**.
-- `npm run build` — **success**.
-- `actions/upload-pages-artifact@v3` — **success**.
-- Задание `deploy` — **success**.
+## Дополнительная проверка исходников
 
-Локальная среда ChatGPT всё ещё не имеет сетевого доступа к npm registry, поэтому её локальную сборку повторить не удалось. Успешная production-сборка и публикация подтверждены runner-ом GitHub Actions на том же commit.
+Все 20 файлов `.ts` и `.tsx` прошли синтаксическую транспиляцию встроенным TypeScript `transpileModule`:
 
-Проверка workflow: https://github.com/anireil-sao/anireil-sao.github.io/actions/runs/52316621108
+- Проверено файлов: 20
+- Синтаксических диагностик: 0
+- Полная проверка типов: не выполнена (нет зависимостей и деклараций React)
+
+Подробный вывод команды `npm run build` находится в `npm-run-build.log`. Ошибки установки зависимостей — в `npm-registry-diagnostic.log` и `npm-install-offline.log`. Результат синтаксической проверки — в `ts-syntax-check.json`.
+
+## Как завершить проверку на машине с доступом к npm
+
+```bash
+npm install
+npm run build
+```
+
+После успешной сборки Vite создаст `dist/`. Для Cloudflare Pages используется корневая папка проекта, команда сборки `npm run build` и каталог вывода `dist`.
