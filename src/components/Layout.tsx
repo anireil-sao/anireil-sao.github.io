@@ -81,7 +81,7 @@ function Footer() {
       <div className="footer-inner">
         <Link to="/" className="footer-brand"><Castle size={21} /><span>AnireilSAO</span></Link>
         <p>Поднимись над облаками.</p>
-        <div className="footer-links"><a href="https://github.com/anireilst/AnireilSAO-Releases" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={12} /></a><a href="https://discord.gg/QyjJCbxjMx" target="_blank" rel="noreferrer">Сообщество <ArrowUpRight size={12} /></a></div>
+        <div className="footer-links"><a href="https://github.com/anireilst/AnireilSAO-Releases" target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={12} /></a><a href="https://discord.gg/Gju2v7SfF4" target="_blank" rel="noreferrer">Сообщество <ArrowUpRight size={12} /></a></div>
         <span className="footer-copy">© {new Date().getFullYear()} AnireilSAO · Проект от Anireil</span>
       </div>
     </footer>
